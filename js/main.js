@@ -598,6 +598,7 @@
   function initHeroSlideshow() {
     var image = document.getElementById("hero-image");
     var controls = document.getElementById("hero-dots");
+    var caption = document.getElementById("hero-caption");
     if (!image || !controls || !window.DATA) return;
 
     var slides = (DATA.heroSlides || []).filter(function (slide) {
@@ -606,8 +607,13 @@
     if (!slides.length) return;
 
     function selectSlide(index) {
-      image.src = slides[index].src;
-      image.alt = slides[index].alt || "";
+      var slide = slides[index];
+      image.src = slide.src;
+      image.alt = slide.alt || "";
+      if (caption) {
+        caption.textContent = slide.label || slide.alt || "";
+        caption.hidden = !caption.textContent;
+      }
       controls.querySelectorAll("button").forEach(function (button, i) {
         button.setAttribute("aria-pressed", String(i === index));
       });

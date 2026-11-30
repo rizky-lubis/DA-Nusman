@@ -2916,6 +2916,20 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
   color: var(--field-ink);
 }
 
+.clean-home {
+  --field-paper: #f7f6ef;
+  --field-sand: #efede4;
+  --field-sage: #e8ede4;
+  --field-forest: #3b5546;
+  --field-ink: #293b32;
+  --field-muted: #536259;
+  --field-line: #d3dbd1;
+  --field-ochre: #71582e;
+  --home-hero-light: #f0f2e8;
+  --home-hero-sage: #dde7dc;
+  --home-photo-frame: #f8f8f1;
+}
+
 .clean-home #navbar,
 .clean-page #navbar {
   background: var(--field-paper);
@@ -3067,18 +3081,23 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
 .clean-page .clean-gallery-full img,
 .clean-page .news-card img { border-radius: 0.65rem; }
 
+.field-hero-band {
+  background: linear-gradient(112deg, var(--home-hero-light) 16%, var(--home-hero-sage));
+  border-bottom: 1px solid var(--field-line);
+}
+
 .field-hero {
   display: grid;
   align-items: center;
   gap: clamp(1.6rem, 5vw, 4rem);
-  padding-block: clamp(2.3rem, 6vw, 5.4rem) clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(2.25rem, 6vw, 4.75rem);
 }
 
 .field-kicker {
-  color: var(--field-muted);
+  color: var(--field-ochre);
   font-size: 0.9375rem;
-  font-weight: 600;
-  margin-bottom: 0.65rem;
+  font-weight: 650;
+  margin-bottom: 0.8rem;
 }
 
 .field-hero h1 {
@@ -3086,15 +3105,15 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
   font-family: "Source Serif 4", Georgia, serif;
   font-size: clamp(2.5rem, 7vw, 4.75rem);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+  line-height: 1.03;
+  letter-spacing: -0.05em;
   margin: 0;
 }
 
 .field-lead {
   max-width: 26rem;
   font-size: clamp(1.0625rem, 2vw, 1.25rem);
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--field-muted);
   margin: 1rem 0 1.4rem;
 }
@@ -3125,8 +3144,13 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
 .field-shortcuts a:hover { text-decoration-color: currentColor; }
 
 .field-hero-photo {
-  position: relative;
   min-width: 0;
+  margin: 0;
+  padding: clamp(0.4rem, 1vw, 0.65rem);
+  border: 1px solid var(--field-line);
+  border-radius: 1.1rem;
+  background: var(--home-photo-frame);
+  box-shadow: 0 14px 30px -26px rgba(32, 52, 41, 0.45);
 }
 
 .field-hero-image {
@@ -3137,38 +3161,57 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
   object-fit: cover;
   object-position: 50% 46%;
   background: var(--field-sage);
-  border-radius: 1.25rem 1.25rem 3rem 1.25rem;
+  border-radius: 0.7rem;
+  filter: saturate(0.82);
 }
+
+.field-hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-inline: 0.45rem;
+  color: var(--field-muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.field-hero-caption:has(.field-hero-controls[hidden]) { padding-block: 0.5rem 0.2rem; }
+.field-hero-caption:not(:has(> :not([hidden]))) { display: none; }
 
 .field-hero-controls:not([hidden]) {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  padding-right: 0.5rem;
-  margin-top: 0.15rem;
+  margin-left: auto;
 }
 
 .field-hero-controls button {
   position: relative;
-  width: 2rem;
-  height: 1.75rem;
+  width: 1.9rem;
+  height: 2.75rem;
 }
 
 .field-hero-controls button::after {
   content: "";
   position: absolute;
-  inset: 0.72rem 0.25rem;
+  inset: 1.275rem 0.3rem;
+  border: 1px solid var(--field-control);
   border-radius: 99px;
-  background: var(--field-control);
 }
 
-.field-hero-controls button[aria-pressed="true"]::after { background: var(--field-forest); }
+.field-hero-controls button[aria-pressed="true"]::after {
+  inset-inline: 0.15rem;
+  border-color: var(--field-forest);
+  background: var(--field-forest);
+}
 
 .field-shortcuts {
   display: flex;
   flex-wrap: wrap;
   column-gap: clamp(1.25rem, 4vw, 3rem);
-  border-block: 1px solid var(--field-line);
-  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--field-line);
+  padding: 0.55rem 0;
 }
 
 .field-shortcuts a {
@@ -3197,7 +3240,8 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
 
 .field-agenda {
   background: var(--field-sage) var(--grain);
-  border-radius: 0.9rem 0.9rem 1.75rem 0.9rem;
+  border: 1px solid var(--field-line);
+  border-radius: 1rem;
   padding: clamp(1.15rem, 3vw, 1.7rem);
 }
 
@@ -3209,7 +3253,10 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
 .field-agenda .agenda-notice { padding-block: 0.75rem; }
 .field-agenda h3.agenda-notice { font-weight: 700; }
 
-.field-divisions { background: var(--field-sand) var(--grain); }
+.field-divisions {
+  background: var(--field-sand) var(--grain);
+  border-block: 1px solid #dfded4;
+}
 .field-divisions .clean-div img,
 .field-gallery img { border-radius: 0.7rem; }
 .field-divisions .clean-div p { font-size: 1rem; color: var(--field-muted); }
@@ -3234,7 +3281,7 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
 
 @media (min-width: 760px) {
   .field-hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); }
-  .field-hero-image { aspect-ratio: 1.32; }
+  .field-hero-image { aspect-ratio: 1.45; }
 }
 
 @media (min-width: 900px) {
@@ -3295,17 +3342,6 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
 .clean-page main { scroll-margin-top: 5rem; }
 
 .float-btn:not(.visible) { visibility: hidden; }
-
-.field-hero .field-kicker {
-  color: var(--field-ochre);
-  margin-bottom: 0.85rem;
-}
-
-.field-hero-photo { align-self: center; }
-
-.field-hero-controls button { height: 2.75rem; }
-
-.field-hero-controls button::after { inset-block: 1.24rem; }
 
 .field-shortcuts a {
   display: grid;
