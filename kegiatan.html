@@ -37,10 +37,12 @@
 </head>
 <body class="font-body bg-bg text-ink antialiased clean-page">
 
+  <a class="skip-link" href="#isi-utama">Lewati ke konten</a>
+
   <header id="navbar" class="sticky top-0 z-40">
-    <nav class="clean-wrap flex items-center justify-between h-16">
+    <nav class="clean-wrap flex items-center justify-between h-16" aria-label="Navigasi utama">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="assets/img/logo.png" alt="Logo Dhinakara Adventure" class="w-9 h-9 rounded-full object-cover">
+        <img src="assets/img/logo.png" alt="" class="w-9 h-9 rounded-full object-cover" width="36" height="36">
         <div>
           <div class="brand-name">Dhinakara Adventure</div>
           <div class="brand-sub hidden sm:block">UKM · Universitas Nusa Mandiri</div>
@@ -49,71 +51,85 @@
       <div class="hidden lg:flex items-center gap-6">
         <a href="index.html" class="nav-link">Beranda</a>
         <a href="profil.html" class="nav-link">Profil</a>
-        <a href="kegiatan.html" class="nav-link active">Kegiatan</a>
+        <a href="kegiatan.html" class="nav-link active" aria-current="page">Kegiatan</a>
         <a href="galeri.html" class="nav-link">Galeri</a>
-        <a href="diksar.html" class="nav-link">Diksar</a>
         <a href="dikjut.html" class="nav-link">Dikjut</a>
         <a href="kontak.html" class="nav-link">Kontak</a>
-        <a href="diksar.html" class="btn btn-primary !py-2 !px-3.5 text-sm">Daftar Diksar</a>
+        <a href="diksar.html" class="btn btn-primary !py-2 !px-3.5 text-sm">Info Diksar</a>
       </div>
-      <button id="menu-btn" aria-expanded="false" aria-label="Buka menu" class="lg:hidden w-10 h-10 grid place-items-center">
-        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      <button id="menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu" class="mobile-menu-toggle lg:hidden">
+        <span id="menu-label">Menu</span>
+        <svg id="menu-icon-open" class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </nav>
     <div id="mobile-menu" class="hidden lg:hidden">
-      <div class="clean-wrap py-4 flex flex-col gap-3">
+      <nav class="clean-wrap mobile-menu-links" aria-label="Navigasi seluler">
         <a href="index.html">Beranda</a>
         <a href="profil.html">Profil</a>
-        <a href="kegiatan.html" class="active">Kegiatan</a>
+        <a href="kegiatan.html" class="active" aria-current="page">Kegiatan</a>
         <a href="galeri.html">Galeri</a>
-        <a href="diksar.html">Diksar</a>
         <a href="dikjut.html">Dikjut</a>
         <a href="kontak.html">Kontak</a>
-        <a href="diksar.html" class="btn btn-primary justify-center mt-1">Daftar Diksar</a>
-      </div>
+        <a href="diksar.html" class="btn btn-primary justify-center mt-1">Info Diksar</a>
+      </nav>
     </div>
   </header>
 
-  <section class="clean-page-hero">
-    <div class="hero-media">
-      <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1600&q=80&auto=format&fit=crop" alt="Pendaki di medan">
-      <div class="hero-scrim"></div>
-    </div>
-    <div class="clean-hero-content clean-wrap">
-      <p class="clean-kicker">Dokumentasi lapangan</p>
-      <h1 class="clean-title">Kegiatan &amp; berita</h1>
-      <p class="clean-lead">Catatan dari gunung, sungai, tebing, dan kawasan yang kami rawat.</p>
-    </div>
-  </section>
+  <main id="isi-utama" tabindex="-1">
 
-  <section class="clean-wrap clean-pad">
-    <div class="flex flex-wrap gap-2">
-      <button data-filter="all" class="filter-news filter-btn active">Semua</button>
-      <button data-filter="Gunung Hutan" class="filter-news filter-btn">Gunung Hutan</button>
-      <button data-filter="Panjat Tebing" class="filter-news filter-btn">Panjat Tebing</button>
-      <button data-filter="Arung Jeram" class="filter-news filter-btn">Arung Jeram</button>
-      <button data-filter="Diksar" class="filter-news filter-btn">Diksar</button>
-      <button data-filter="Dikjut" class="filter-news filter-btn">Dikjut</button>
-    </div>
-    <div id="render-news-all" class="clean-news-grid"></div>
-  </section>
-
-  <section class="clean-cta-section">
-    <div class="clean-wrap">
-      <div class="clean-cta-box">
-        <div>
-          <p class="clean-label clean-label-light">Agenda</p>
-          <h2 class="clean-h2 clean-h2-light">Ikuti kegiatan selanjutnya</h2>
-          <p class="clean-text clean-text-light">Lihat jadwal di beranda atau mulai lewat jalur Diksar.</p>
-        </div>
+    <section class="clean-page-hero">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1600&q=80&auto=format&fit=crop" alt="Pendaki di medan">
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="clean-hero-content clean-wrap">
+        <p class="clean-kicker">Dokumentasi lapangan</p>
+        <h1 class="clean-title">Kegiatan &amp; berita</h1>
+        <p class="clean-lead">Kabar latihan, ekspedisi, dan pendidikan anggota Dhinakara Adventure.</p>
         <div class="clean-actions">
-          <a href="index.html#agenda" class="btn btn-accent">Lihat agenda</a>
-          <a href="diksar.html" class="btn btn-ghost-light">Daftar Diksar</a>
+          <a href="#jelajahi" class="btn btn-accent">Telusuri kegiatan</a>
+          <a href="index.html#agenda" class="btn btn-ghost-light">Lihat agenda</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="clean-wrap clean-pad browse-section" id="jelajahi" aria-labelledby="judul-jelajahi" data-browse-label="kegiatan">
+      <h2 class="clean-h2" id="judul-jelajahi">Telusuri kegiatan</h2>
+      <div class="browse-search">
+        <label for="cari-kegiatan">Cari kegiatan</label>
+        <input id="cari-kegiatan" type="search" placeholder="Contoh: panjat tebing" data-browse-search>
+      </div>
+      <div class="browse-filters" role="group" aria-label="Kategori kegiatan">
+        <button type="button" data-filter="all" class="filter-news filter-btn active" aria-pressed="true">Semua</button>
+        <button type="button" data-filter="Gunung Hutan" class="filter-news filter-btn" aria-pressed="false">Gunung Hutan</button>
+        <button type="button" data-filter="Panjat Tebing" class="filter-news filter-btn" aria-pressed="false">Panjat Tebing</button>
+        <button type="button" data-filter="Arung Jeram" class="filter-news filter-btn" aria-pressed="false">Arung Jeram</button>
+        <button type="button" data-filter="Diksar" class="filter-news filter-btn" aria-pressed="false">Diksar</button>
+        <button type="button" data-filter="Dikjut" class="filter-news filter-btn" aria-pressed="false">Dikjut</button>
+      </div>
+      <p class="browse-status" data-browse-status role="status"></p>
+      <div id="render-news-all" class="clean-news-grid"></div>
+      <button class="btn btn-secondary browse-reset" type="button" data-browse-reset hidden>Tampilkan semua kegiatan</button>
+      <noscript><p>Aktifkan JavaScript untuk menampilkan kegiatan.</p></noscript>
+    </section>
+
+    <section class="clean-cta-section">
+      <div class="clean-wrap">
+        <div class="clean-cta-box">
+          <div>
+            <p class="clean-label clean-label-light">Agenda</p>
+            <h2 class="clean-h2 clean-h2-light">Ikuti kegiatan selanjutnya</h2>
+            <p class="clean-text clean-text-light">Lihat jadwal di beranda atau mulai lewat jalur Diksar.</p>
+          </div>
+          <div class="clean-actions">
+            <a href="index.html#agenda" class="btn btn-accent">Lihat agenda</a>
+            <a href="diksar.html" class="btn btn-ghost-light">Info Diksar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner clean-wrap">

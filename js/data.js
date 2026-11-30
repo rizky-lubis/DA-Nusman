@@ -337,10 +337,10 @@ var DATA = {
     },
   ],
 
-  /* Hero slideshow beranda — ganti dengan foto asli kegiatan DA */
+  /* Foto sampul beranda — ganti dengan foto asli kegiatan DA */
   heroSlides: [
     {
-      src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800&q=80&auto=format&fit=crop",
+      src: "assets/img/hero-gunung.webp",
       alt: "Pegunungan di bawah langit terbuka",
       label: "Gunung Hutan",
     },

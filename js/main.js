@@ -40,26 +40,34 @@
   onScrollNav();
 
   var menuBtn = document.getElementById("menu-btn");
+  var menuLabel = document.getElementById("menu-label");
   var mobileMenu = document.getElementById("mobile-menu");
   var menuIconOpen = document.getElementById("menu-icon-open");
   var menuIconClose = document.getElementById("menu-icon-close");
 
   if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener("click", function () {
-      var isOpen = !mobileMenu.classList.contains("hidden");
-      isOpen = !isOpen;
+    function setMenuOpen(isOpen) {
       mobileMenu.classList.toggle("hidden", !isOpen);
-      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
+      if (menuLabel) menuLabel.textContent = isOpen ? "Tutup" : "Menu";
       if (menuIconOpen) menuIconOpen.classList.toggle("hidden", isOpen);
       if (menuIconClose) menuIconClose.classList.toggle("hidden", !isOpen);
+    }
+
+    menuBtn.addEventListener("click", function () {
+      setMenuOpen(mobileMenu.classList.contains("hidden"));
     });
     mobileMenu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () {
-        mobileMenu.classList.add("hidden");
-        menuBtn.setAttribute("aria-expanded", "false");
-        if (menuIconOpen) menuIconOpen.classList.remove("hidden");
-        if (menuIconClose) menuIconClose.classList.add("hidden");
+        setMenuOpen(false);
       });
+    });
+    navbar.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
     });
   }
 
@@ -71,7 +79,10 @@
   onToTop();
   if (toTop) {
     toTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      var home = navbar && navbar.querySelector("nav > a");
+      if (home) home.focus({ preventScroll: true });
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
     });
   }
 
@@ -150,6 +161,10 @@
     run();
   }
 
+  function isActivityIndex(link) {
+    return /^(?:\.\/)?kegiatan(?:\.html)?\/?$/.test(link || "");
+  }
+
   function newsCard(n) {
     return (
       '<article class="news-card news-filter-item" data-category="' +
@@ -167,9 +182,7 @@
       "</div>" +
       '<div class="body">' +
       '<div class="news-meta">' +
-      n.date +
-      " · " +
-      n.location +
+      [n.category, n.date, n.location].filter(Boolean).join(" · ") +
       "</div>" +
       "<h3>" +
       n.title +
@@ -177,9 +190,9 @@
       "<p>" +
       n.excerpt +
       "</p>" +
-      '<a href="' +
-      n.link +
-      '" class="more">Baca selengkapnya →</a>' +
+      (n.link && !isActivityIndex(n.link)
+        ? '<a href="' + n.link + '" class="more">Lihat informasi</a>'
+        : "") +
       "</div></article>"
     );
   }
@@ -189,7 +202,14 @@
     if (!box || !window.DATA) return;
     var isDispatch = box.classList.contains("dispatch-list");
     var isClub = box.classList.contains("club-news-list");
+    if (!DATA.news.length) {
+      box.textContent = "Belum ada kabar kegiatan.";
+      return;
+    }
     DATA.news.slice(0, isClub ? 4 : 3).forEach(function (n, i) {
+      var destination = !n.link || isActivityIndex(n.link)
+        ? "kegiatan.html?q=" + encodeURIComponent(n.title) + "#jelajahi"
+        : n.link;
       var w = document.createElement("div");
       w.setAttribute("data-aos", "fade-up");
       w.setAttribute("data-aos-delay", String(i * 60));
@@ -197,7 +217,7 @@
         w.className = "club-news-item";
         w.innerHTML =
           '<a href="' +
-          n.link +
+          destination +
           '">' +
           '<span class="club-news-date">' +
           n.date +
@@ -211,11 +231,9 @@
       } else if (isDispatch) {
         w.className = "dispatch-row";
         w.innerHTML =
-          '<a href="' +
-          n.link +
-          '" class="dispatch-thumb"><img src="' +
+          '<div class="dispatch-thumb"><img src="' +
           n.image +
-          '" alt="" loading="lazy"></a>' +
+          '" alt="" loading="lazy"></div>' +
           '<div class="dispatch-body">' +
           '<div class="news-meta">' +
           n.date +
@@ -223,7 +241,7 @@
           n.category +
           "</div>" +
           "<h3><a href=\"" +
-          n.link +
+          destination +
           '">' +
           n.title +
           "</a></h3>" +
@@ -241,9 +259,7 @@
   function renderNewsAll() {
     var box = document.getElementById("render-news-all");
     if (!box || !window.DATA) return;
-    DATA.news.forEach(function (n) {
-      box.innerHTML += newsCard(n);
-    });
+    box.innerHTML = DATA.news.map(newsCard).join("");
   }
 
   function badge(s) {
@@ -256,10 +272,53 @@
     var box = document.getElementById("render-events");
     if (!box || !window.DATA) return;
     var isClub = box.classList.contains("club-agenda");
-    DATA.events.forEach(function (e, i) {
-      var parts = e.date.split(" ");
-      var day = parts[0];
+    var months = "jan feb mar apr mei jun jul agu sep okt nov des".split(" ");
+    var today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jakarta" }).format(new Date());
+    var upcoming = [];
+    var unconfirmed = [];
+    (DATA.events || []).forEach(function (event) {
+      if (event.status === "selesai") return;
+      var date = (event.date || "").trim();
+      var iso = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      var local = date.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+([a-z]+)\.?\s+(\d{4})$/i);
+      var month = local ? months.indexOf(local[3].toLowerCase().slice(0, 3)) + 1 : 0;
+      if (local && /^(ags|aug)/i.test(local[3])) month = 8;
+      var start = iso ? date : local && month &&
+        local[4] + "-" + String(month).padStart(2, "0") + "-" + local[1].padStart(2, "0");
+      var end = start && local && local[2] ? start.slice(0, 8) + local[2].padStart(2, "0") : start;
+      var startDate = new Date(start + "T00:00:00Z");
+      var endDate = new Date(end + "T00:00:00Z");
+      var valid = Number.isFinite(startDate.getTime()) &&
+        Number.isFinite(endDate.getTime()) &&
+        startDate.toISOString().slice(0, 10) === start &&
+        endDate.toISOString().slice(0, 10) === end &&
+        end >= start;
+      if (!valid) {
+        unconfirmed.push(event);
+      } else if (end >= today) {
+        upcoming.push({ event: event, start: start });
+      }
+    });
+    upcoming.sort(function (a, b) { return a.start.localeCompare(b.start); });
+    if (!upcoming.length) {
+      var notice = document.createElement("p");
+      notice.className = "agenda-notice";
+      notice.textContent = "Belum ada agenda mendatang dengan tanggal yang tercantum.";
+      box.appendChild(notice);
+    }
+    var entries = upcoming.map(function (item) { return item.event; });
+    var heading;
+    if (unconfirmed.length) {
+      heading = document.createElement("h3");
+      heading.className = "agenda-notice";
+      heading.textContent = "Jadwal perlu dikonfirmasi";
+    }
+    entries.concat(unconfirmed).forEach(function (e, i) {
+      if (i === entries.length) box.appendChild(heading);
+      var parts = (e.date || "TBD").split(" ");
       var rest = parts.slice(1).join(" ");
+      var day = rest ? parts[0] : "Jadwal";
+      if (!rest) rest = e.date || "Belum tersedia";
       var row = document.createElement("div");
       row.setAttribute("data-aos", "fade-up");
       row.setAttribute("data-aos-delay", String(i * 40));
@@ -458,29 +517,31 @@
   function renderGallery() {
     var box = document.getElementById("render-gallery");
     if (!box || !window.DATA) return;
-    DATA.gallery.forEach(function (g, i) {
-      var el = document.createElement("div");
-      el.className = "gallery-item";
-      el.setAttribute("data-category", g.category);
-      el.setAttribute("data-aos", "fade-up");
-      el.setAttribute("data-aos-delay", String((i % 3) * 60));
-      el.innerHTML =
-        '<a href="' +
-        g.src +
-        '" class="glightbox" data-gallery="dhinakara">' +
-        '<img src="' +
-        g.src +
-        '" alt="' +
-        g.caption +
-        '" loading="lazy">' +
-        '<div class="gallery-overlay"><span>' +
-        g.caption +
-        " · " +
-        g.category +
-        "</span></div></a>";
-      box.appendChild(el);
+    DATA.gallery.forEach(function (g) {
+      var item = document.createElement("figure");
+      item.className = "gallery-item";
+      item.dataset.category = g.category || "";
+
+      var link = document.createElement("a");
+      link.href = g.src;
+      link.className = "glightbox";
+      link.dataset.gallery = "dhinakara";
+      var caption = g.caption || g.category || "Foto kegiatan";
+      link.setAttribute("aria-label", "Perbesar foto: " + caption);
+
+      var image = document.createElement("img");
+      image.src = g.src;
+      image.alt = caption;
+      image.loading = "lazy";
+      link.appendChild(image);
+
+      var description = document.createElement("figcaption");
+      description.textContent = caption;
+
+      item.appendChild(link);
+      item.appendChild(description);
+      box.appendChild(item);
     });
-    initLightbox();
   }
 
   function renderHomeGallery() {
@@ -523,99 +584,52 @@
     initLightbox();
   }
 
-  var lightboxReady = false;
+  var lightbox;
   function initLightbox() {
-    if (lightboxReady || !window.GLightbox) return;
+    if (lightbox || !window.GLightbox) return;
     if (!document.querySelector(".glightbox")) return;
-    GLightbox({
-      selector: ".glightbox",
+    lightbox = GLightbox({
+      selector: ".glightbox:not([data-filtered])",
       touchNavigation: true,
       loop: true,
     });
-    lightboxReady = true;
   }
 
   function initHeroSlideshow() {
-    var root = document.getElementById("hero-slides");
-    var dots = document.getElementById("hero-dots");
-    var label = document.getElementById("hero-label");
-    if (!root || !window.DATA || !DATA.heroSlides || !DATA.heroSlides.length) return;
+    var image = document.getElementById("hero-image");
+    var controls = document.getElementById("hero-dots");
+    var caption = document.getElementById("hero-caption");
+    if (!image || !controls || !window.DATA) return;
 
-    var slides = DATA.heroSlides;
-    var i = 0;
-    var timer = null;
-    var reduced =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var INTERVAL = 5600;
-
-    slides.forEach(function (s, idx) {
-      var slide = document.createElement("div");
-      slide.className = "hero-slide" + (idx === 0 ? " is-active" : "");
-      slide.setAttribute("aria-hidden", idx === 0 ? "false" : "true");
-      slide.innerHTML =
-        '<img src="' +
-        s.src +
-        '" alt="' +
-        (s.alt || "") +
-        '"' +
-        (idx === 0 ? "" : ' loading="lazy"') +
-        ">";
-      root.appendChild(slide);
-
-      if (dots) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "hero-dot" + (idx === 0 ? " is-active" : "");
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-label", "Slide " + (idx + 1) + ": " + (s.label || ""));
-        btn.addEventListener("click", function () {
-          go(idx, true);
-        });
-        dots.appendChild(btn);
-      }
+    var slides = (DATA.heroSlides || []).filter(function (slide) {
+      return slide && slide.src;
     });
+    if (!slides.length) return;
 
-    if (label) label.textContent = slides[0].label || "";
-
-    function go(next, user) {
-      var nodes = root.querySelectorAll(".hero-slide");
-      var dotNodes = dots ? dots.querySelectorAll(".hero-dot") : [];
-      nodes[i].classList.remove("is-active");
-      nodes[i].setAttribute("aria-hidden", "true");
-      if (dotNodes[i]) dotNodes[i].classList.remove("is-active");
-      i = (next + slides.length) % slides.length;
-      nodes[i].classList.add("is-active");
-      nodes[i].setAttribute("aria-hidden", "false");
-      if (dotNodes[i]) dotNodes[i].classList.add("is-active");
-      if (label) label.textContent = slides[i].label || "";
-      if (user) restart();
-    }
-
-    function next() {
-      go(i + 1, false);
-    }
-
-    function restart() {
-      if (reduced || slides.length < 2) return;
-      clearInterval(timer);
-      timer = setInterval(next, INTERVAL);
-    }
-
-    if (!reduced && slides.length > 1) {
-      timer = setInterval(next, INTERVAL);
-      var hero = document.getElementById("hero");
-      if (hero) {
-        hero.addEventListener("mouseenter", function () {
-          clearInterval(timer);
-        });
-        hero.addEventListener("mouseleave", restart);
+    function selectSlide(index) {
+      var slide = slides[index];
+      image.src = slide.src;
+      image.alt = slide.alt || "";
+      if (caption) {
+        caption.textContent = slide.label || slide.alt || "";
+        caption.hidden = !caption.textContent;
       }
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) clearInterval(timer);
-        else restart();
+      controls.querySelectorAll("button").forEach(function (button, i) {
+        button.setAttribute("aria-pressed", String(i === index));
       });
     }
+
+    slides.forEach(function (slide, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", slide.label || slide.alt || "Foto " + (index + 1));
+      button.addEventListener("click", function () {
+        selectSlide(index);
+      });
+      controls.appendChild(button);
+    });
+    selectSlide(0);
+    controls.hidden = slides.length < 2;
   }
 
   function initScrollProgress() {
@@ -631,23 +645,103 @@
     update();
   }
 
-  function initFilter(containerId, btnSel, itemSel) {
+  function initFilter(containerId, itemSelector) {
     var container = document.getElementById(containerId);
     if (!container) return;
-    var btns = document.querySelectorAll(btnSel);
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        btns.forEach(function (x) {
-          x.classList.remove("active");
-        });
-        b.classList.add("active");
-        var f = b.dataset.filter;
-        container.querySelectorAll(itemSel).forEach(function (it) {
-          var cat = it.dataset.category;
-          it.style.display = f === "all" || cat === f ? "" : "none";
-        });
+
+    var section = container.closest(".browse-section");
+    var controls = section.querySelector(".browse-filters");
+    var search = section.querySelector("[data-browse-search]");
+    var status = section.querySelector("[data-browse-status]");
+    var reset = section.querySelector("[data-browse-reset]");
+    var label = section.dataset.browseLabel;
+    var items = Array.from(container.querySelectorAll(itemSelector));
+    var buttons = Array.from(controls.querySelectorAll("[data-filter]"));
+
+    var categories = new Set(buttons.map(function (button) {
+      return button.dataset.filter;
+    }));
+    var available = items.map(function (item) { return item.dataset.category; });
+    if (search) {
+      (DATA.divisions || []).forEach(function (division) {
+        available.push(typeof division === "string" ? division : division.name);
+      });
+    }
+    available.forEach(function (category) {
+      if (!category || categories.has(category)) return;
+      categories.add(category);
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter-btn";
+      button.dataset.filter = category;
+      button.textContent = category;
+      controls.appendChild(button);
+      buttons.push(button);
+    });
+
+    var url = new URL(window.location.href);
+    var category = categories.has(url.searchParams.get("kategori"))
+      ? url.searchParams.get("kategori")
+      : "all";
+    if (search) search.value = url.searchParams.get("q") || "";
+
+    function applyFilters(updateUrl) {
+      var query = search ? search.value.trim() : "";
+      var terms = query.toLocaleLowerCase("id").split(/\s+/);
+      var count = 0;
+
+      buttons.forEach(function (button) {
+        var selected = button.dataset.filter === category;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+
+      items.forEach(function (item) {
+        var itemCategory = item.dataset.category || "";
+        var text = (itemCategory + " " + item.textContent).toLocaleLowerCase("id");
+        var matches = (category === "all" || itemCategory === category) &&
+          terms.every(function (term) { return text.includes(term); });
+        item.hidden = !matches;
+        if (matches) count += 1;
+
+        var photo = item.querySelector(".glightbox");
+        if (photo) photo.toggleAttribute("data-filtered", !matches);
+      });
+
+      var filtered = category !== "all" || Boolean(query);
+      status.textContent = count
+        ? count + " " + label + " ditemukan"
+        : filtered
+          ? "Tidak ada " + label + " yang cocok. Coba kategori atau kata kunci lain."
+          : "Belum ada " + label + " yang ditampilkan.";
+      reset.hidden = !filtered || count > 0;
+      if (lightbox && !search) lightbox.reload();
+
+      if (updateUrl) {
+        if (category === "all") url.searchParams.delete("kategori");
+        else url.searchParams.set("kategori", category);
+        if (query) url.searchParams.set("q", query);
+        else url.searchParams.delete("q");
+        // Use the current fragment so filtering doesn't undo an in-page jump.
+        url.hash = window.location.hash;
+        window.history.replaceState(null, "", url);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        category = button.dataset.filter;
+        applyFilters(true);
       });
     });
+    if (search) search.addEventListener("input", function () { applyFilters(true); });
+    reset.addEventListener("click", function () {
+      category = "all";
+      if (search) search.value = "";
+      applyFilters(true);
+      (search || buttons[0]).focus();
+    });
+    applyFilters(false);
   }
 
   function renderTimeline() {
@@ -919,19 +1013,24 @@
       if (!isClub) el.href = "profil.html";
       if (isClub) {
         el.className = "clean-div";
-        el.setAttribute("data-aos", "fade-up");
-        el.setAttribute("data-aos-delay", String(i * 70));
-        el.innerHTML =
-          '<img src="' +
-          img +
-          '" alt="' +
-          name +
-          '" loading="lazy">' +
-          "<h3>" +
-          name +
-          "</h3><p>" +
-          desc +
-          "</p>";
+        if (img) {
+          var photo = document.createElement("img");
+          photo.src = img;
+          photo.alt = "";
+          photo.loading = "lazy";
+          el.appendChild(photo);
+        }
+        var title = document.createElement("h3");
+        var link = document.createElement("a");
+        link.href = "kegiatan.html?kategori=" + encodeURIComponent(name) + "#jelajahi";
+        link.textContent = name;
+        title.appendChild(link);
+        el.appendChild(title);
+        if (desc) {
+          var paragraph = document.createElement("p");
+          paragraph.textContent = desc;
+          el.appendChild(paragraph);
+        }
       } else if (isTrail) {
         el.className = "trail-card";
         el.innerHTML =
@@ -1009,8 +1108,9 @@
     renderDikjut();
     renderDivisions();
     renderDivisionsCards();
-    initFilter("render-gallery", ".filter-gallery", ".gallery-item");
-    initFilter("render-news-all", ".filter-news", ".news-filter-item");
+    initFilter("render-gallery", ".gallery-item");
+    initLightbox();
+    initFilter("render-news-all", ".news-filter-item");
   }
 
   initScrollProgress();

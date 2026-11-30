@@ -37,10 +37,12 @@
 </head>
 <body class="font-body bg-bg text-ink antialiased clean-page">
 
+  <a class="skip-link" href="#isi-utama">Lewati ke konten</a>
+
   <header id="navbar" class="sticky top-0 z-40">
-    <nav class="clean-wrap flex items-center justify-between h-16">
+    <nav class="clean-wrap flex items-center justify-between h-16" aria-label="Navigasi utama">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="assets/img/logo.png" alt="Logo Dhinakara Adventure" class="w-9 h-9 rounded-full object-cover">
+        <img src="assets/img/logo.png" alt="" class="w-9 h-9 rounded-full object-cover" width="36" height="36">
         <div>
           <div class="brand-name">Dhinakara Adventure</div>
           <div class="brand-sub hidden sm:block">UKM · Universitas Nusa Mandiri</div>
@@ -51,88 +53,90 @@
         <a href="profil.html" class="nav-link">Profil</a>
         <a href="kegiatan.html" class="nav-link">Kegiatan</a>
         <a href="galeri.html" class="nav-link">Galeri</a>
-        <a href="diksar.html" class="nav-link">Diksar</a>
         <a href="dikjut.html" class="nav-link">Dikjut</a>
-        <a href="kontak.html" class="nav-link active">Kontak</a>
-        <a href="diksar.html" class="btn btn-primary !py-2 !px-3.5 text-sm">Daftar Diksar</a>
+        <a href="kontak.html" class="nav-link active" aria-current="page">Kontak</a>
+        <a href="diksar.html" class="btn btn-primary !py-2 !px-3.5 text-sm">Info Diksar</a>
       </div>
-      <button id="menu-btn" aria-expanded="false" aria-label="Buka menu" class="lg:hidden w-10 h-10 grid place-items-center">
-        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      <button id="menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu" class="mobile-menu-toggle lg:hidden">
+        <span id="menu-label">Menu</span>
+        <svg id="menu-icon-open" class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </nav>
     <div id="mobile-menu" class="hidden lg:hidden">
-      <div class="clean-wrap py-4 flex flex-col gap-3">
+      <nav class="clean-wrap mobile-menu-links" aria-label="Navigasi seluler">
         <a href="index.html">Beranda</a>
         <a href="profil.html">Profil</a>
         <a href="kegiatan.html">Kegiatan</a>
         <a href="galeri.html">Galeri</a>
-        <a href="diksar.html">Diksar</a>
         <a href="dikjut.html">Dikjut</a>
-        <a href="kontak.html" class="active">Kontak</a>
-        <a href="diksar.html" class="btn btn-primary justify-center mt-1">Daftar Diksar</a>
-      </div>
+        <a href="kontak.html" class="active" aria-current="page">Kontak</a>
+        <a href="diksar.html" class="btn btn-primary justify-center mt-1">Info Diksar</a>
+      </nav>
     </div>
   </header>
 
-  <section class="clean-page-hero">
-    <div class="hero-media">
-      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80&auto=format&fit=crop" alt="Hutan">
-      <div class="hero-scrim"></div>
-    </div>
-    <div class="clean-hero-content clean-wrap">
-      <p class="clean-kicker">Sekretariat · UNM Jatiwaringin</p>
-      <h1 class="clean-title">Hubungi kami</h1>
-      <p class="clean-lead">
-        Ruang lingkup DA: Jatiwaringin, Margonda, dan Rawamangun. Sekretariat di Jl. Raya Jatiwaringin No. 2.
-      </p>
-    </div>
-  </section>
+  <main id="isi-utama" tabindex="-1">
 
-  <section class="clean-band">
-    <div class="clean-wrap clean-pad">
-      <div class="clean-intro">
-        <p class="clean-label">Kampus</p>
-        <h2 class="clean-h2">Universitas Nusa Mandiri</h2>
+    <section class="clean-page-hero">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80&auto=format&fit=crop" alt="Hutan">
+        <div class="hero-scrim"></div>
       </div>
-      <div id="render-campuses" class="clean-steps-3"></div>
-    </div>
-  </section>
+      <div class="clean-hero-content clean-wrap">
+        <p class="clean-kicker">Sekretariat · UNM Jatiwaringin</p>
+        <h1 class="clean-title">Hubungi kami</h1>
+        <p class="clean-lead">
+          Ruang lingkup DA: Jatiwaringin, Margonda, dan Rawamangun. Sekretariat di Jl. Raya Jatiwaringin No. 2.
+        </p>
+      </div>
+    </section>
 
-  <section class="clean-wrap clean-pad">
-    <div class="clean-split">
-      <div>
-        <div class="contact-block">
-          <h3>Sekretariat</h3>
-          <p id="contact-card-address">UKM Dhinakara Adventure — Universitas Nusa Mandiri<br>Kampus Jatiwaringin<br>Jl. Raya Jatiwaringin No. 2, Cipinang Melayu, Jakarta Timur 13620</p>
+    <section class="clean-band">
+      <div class="clean-wrap clean-pad">
+        <div class="clean-intro">
+          <p class="clean-label">Kampus</p>
+          <h2 class="clean-h2">Universitas Nusa Mandiri</h2>
         </div>
-        <div class="contact-block">
-          <h3>Kampus</h3>
-          <p>Jatiwaringin · Margonda · Rawamangun</p>
+        <div id="render-campuses" class="clean-steps-3"></div>
+      </div>
+    </section>
+
+    <section class="clean-wrap clean-pad">
+      <div class="clean-split">
+        <div>
+          <div class="contact-block">
+            <h3>Sekretariat</h3>
+            <p id="contact-card-address">UKM Dhinakara Adventure — Universitas Nusa Mandiri<br>Kampus Jatiwaringin<br>Jl. Raya Jatiwaringin No. 2, Cipinang Melayu, Jakarta Timur 13620</p>
+          </div>
+          <div class="contact-block">
+            <h3>Kampus</h3>
+            <p>Jatiwaringin · Margonda · Rawamangun</p>
+          </div>
+          <div class="contact-block" style="border-bottom:0">
+            <h3>Media sosial resmi</h3>
+            <p>Untuk pertanyaan dan informasi pendaftaran, hubungi melalui akun resmi UKM.</p>
+            <div class="clean-actions" style="margin-top:1rem">
+              <a id="social-ig" href="https://instagram.com/dhinakara.adventure" class="btn btn-secondary !py-2 !px-4 text-sm" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
         </div>
-        <div class="contact-block" style="border-bottom:0">
-          <h3>Media sosial resmi</h3>
-          <p>Untuk pertanyaan dan informasi pendaftaran, hubungi melalui akun resmi UKM.</p>
-          <div class="clean-actions" style="margin-top:1rem">
-            <a id="social-ig" href="https://instagram.com/dhinakara.adventure" class="btn btn-secondary !py-2 !px-4 text-sm" target="_blank" rel="noopener">Instagram</a>
+
+        <div class="form-panel">
+          <h2>Hubungi kami</h2>
+          <p class="clean-text" style="max-width:none">
+            Situs ini bersifat informasi publik. Nomor telepon, email pribadi, dan data anggota tidak ditampilkan.
+            Silakan datang ke sekretariat atau kirim pesan ke Instagram resmi.
+          </p>
+          <div class="clean-actions">
+            <a href="diksar.html" class="btn btn-primary">Info Diksar</a>
+            <a href="dikjut.html" class="btn btn-secondary">Info Dikjut</a>
+            <a href="https://instagram.com/dhinakara.adventure" target="_blank" rel="noopener" class="btn btn-secondary">DM Instagram</a>
           </div>
         </div>
       </div>
-
-      <div class="form-panel">
-        <h2>Hubungi kami</h2>
-        <p class="clean-text" style="max-width:none">
-          Situs ini bersifat informasi publik. Nomor telepon, email pribadi, dan data anggota tidak ditampilkan.
-          Silakan datang ke sekretariat atau kirim pesan ke Instagram resmi.
-        </p>
-        <div class="clean-actions">
-          <a href="diksar.html" class="btn btn-primary">Info Diksar</a>
-          <a href="dikjut.html" class="btn btn-secondary">Info Dikjut</a>
-          <a href="https://instagram.com/dhinakara.adventure" target="_blank" rel="noopener" class="btn btn-secondary">DM Instagram</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner clean-wrap">

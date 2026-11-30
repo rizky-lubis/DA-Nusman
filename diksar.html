@@ -37,10 +37,12 @@
 </head>
 <body class="font-body bg-bg text-ink antialiased clean-page">
 
+  <a class="skip-link" href="#isi-utama">Lewati ke konten</a>
+
   <header id="navbar" class="sticky top-0 z-40">
-    <nav class="clean-wrap flex items-center justify-between h-16">
+    <nav class="clean-wrap flex items-center justify-between h-16" aria-label="Navigasi utama">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="assets/img/logo.png" alt="Logo Dhinakara Adventure" class="w-9 h-9 rounded-full object-cover">
+        <img src="assets/img/logo.png" alt="" class="w-9 h-9 rounded-full object-cover" width="36" height="36">
         <div>
           <div class="brand-name">Dhinakara Adventure</div>
           <div class="brand-sub hidden sm:block">UKM · Universitas Nusa Mandiri</div>
@@ -51,119 +53,124 @@
         <a href="profil.html" class="nav-link">Profil</a>
         <a href="kegiatan.html" class="nav-link">Kegiatan</a>
         <a href="galeri.html" class="nav-link">Galeri</a>
-        <a href="diksar.html" class="nav-link active">Diksar</a>
         <a href="dikjut.html" class="nav-link">Dikjut</a>
         <a href="kontak.html" class="nav-link">Kontak</a>
-        <a href="#daftar" class="btn btn-primary !py-2 !px-3.5 text-sm">Daftar sekarang</a>
+        <a href="#daftar" class="btn btn-primary !py-2 !px-3.5 text-sm">Cara daftar</a>
       </div>
-      <button id="menu-btn" aria-expanded="false" aria-label="Buka menu" class="lg:hidden w-10 h-10 grid place-items-center">
-        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      <button id="menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu" class="mobile-menu-toggle lg:hidden">
+        <span id="menu-label">Menu</span>
+        <svg id="menu-icon-open" class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </nav>
     <div id="mobile-menu" class="hidden lg:hidden">
-      <div class="clean-wrap py-4 flex flex-col gap-3">
+      <nav class="clean-wrap mobile-menu-links" aria-label="Navigasi seluler">
         <a href="index.html">Beranda</a>
         <a href="profil.html">Profil</a>
         <a href="kegiatan.html">Kegiatan</a>
         <a href="galeri.html">Galeri</a>
-        <a href="diksar.html" class="active">Diksar</a>
         <a href="dikjut.html">Dikjut</a>
         <a href="kontak.html">Kontak</a>
-        <a href="#daftar" class="btn btn-primary justify-center mt-1">Daftar sekarang</a>
-      </div>
+        <a href="#daftar" class="btn btn-primary justify-center mt-1">Cara daftar</a>
+      </nav>
     </div>
   </header>
 
-  <section class="clean-page-hero">
-    <div class="hero-media">
-      <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?w=1600&q=80&auto=format&fit=crop" alt="Aktivitas panjat tebing">
-      <div class="hero-scrim"></div>
-    </div>
-    <div class="clean-hero-content clean-wrap">
-      <p class="clean-kicker">Rekrutmen anggota baru · UNM</p>
-      <h1 class="clean-title">Pendidikan Dasar</h1>
-      <p class="clean-lead">
-        Gerbang resmi menjadi anggota Dhinakara Adventure. Membentuk pribadi yang bertanggung jawab dan berjiwa sosial.
-      </p>
-      <div class="clean-actions">
-        <a href="#daftar" class="btn btn-accent">Cara mendaftar</a>
-        <a href="#alur" class="btn btn-ghost-light">Lihat alur</a>
-      </div>
-    </div>
-  </section>
+  <main id="isi-utama" tabindex="-1">
 
-  <section class="clean-wrap">
-    <div class="clean-facts-row">
-      <div class="clean-fact-item">
-        <p class="clean-label">01</p>
-        <p>Untuk mahasiswa UNM</p>
+    <section class="clean-page-hero">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?w=1600&q=80&auto=format&fit=crop" alt="Aktivitas panjat tebing">
+        <div class="hero-scrim"></div>
       </div>
-      <div class="clean-fact-item">
-        <p class="clean-label">02</p>
-        <p>Tanpa biaya daftar</p>
-      </div>
-      <div class="clean-fact-item">
-        <p class="clean-label">03</p>
-        <p>Pelatihan teori &amp; lapangan</p>
-      </div>
-      <div class="clean-fact-item">
-        <p class="clean-label">04</p>
-        <p>Menuju Anggota Muda</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="clean-wrap clean-pad">
-    <div class="clean-intro">
-      <p class="clean-label">Syarat</p>
-      <h2 class="clean-h2">Syarat pendaftaran</h2>
-    </div>
-    <ul id="render-diksar-syarat" class="check-list max-w-2xl"></ul>
-  </section>
-
-  <section id="alur" class="clean-band">
-    <div class="clean-wrap clean-pad">
-      <div class="clean-intro">
-        <p class="clean-label">Tahapan</p>
-        <h2 class="clean-h2">Alur Diksar</h2>
-      </div>
-      <div id="render-diksar-alur" class="clean-steps"></div>
-    </div>
-  </section>
-
-  <section class="clean-wrap clean-pad">
-    <div class="clean-split" style="align-items: center;">
-      <div>
-        <p class="clean-label">Yang didapat</p>
-        <h2 class="clean-h2">Setelah melewati Diksar</h2>
-        <ul id="render-diksar-benefit" class="check-list"></ul>
-        <a href="dikjut.html" class="clean-link">Lanjut ke Dikjut →</a>
-      </div>
-      <img
-        class="clean-split-img"
-        src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?w=1000&q=80&auto=format&fit=crop"
-        alt="Suasana perkemahan"
-        loading="lazy">
-    </div>
-  </section>
-
-  <section id="daftar" class="clean-cta-section">
-    <div class="clean-wrap">
-      <div class="clean-center">
-        <p class="clean-label clean-label-light">Pendaftaran</p>
-        <h2 class="clean-h2 clean-h2-light">Cara mendaftar Diksar</h2>
-        <p class="clean-text clean-text-light">
-          Data pribadi tidak dikumpulkan lewat situs. Informasi dan pendaftaran melalui sekretariat atau Instagram resmi UKM.
+      <div class="clean-hero-content clean-wrap">
+        <p class="clean-kicker">Rekrutmen anggota baru · UNM</p>
+        <h1 class="clean-title">Pendidikan Dasar</h1>
+        <p class="clean-lead">
+          Pendidikan Dasar (Diksar) adalah langkah awal untuk menjadi Anggota Muda Dhinakara Adventure.
         </p>
         <div class="clean-actions">
-          <a href="https://instagram.com/dhinakara.adventure" target="_blank" rel="noopener" class="btn btn-accent">Hubungi via Instagram</a>
-          <a href="kontak.html" class="btn btn-ghost-light">Lokasi sekretariat</a>
-          <a href="dikjut.html" class="btn btn-ghost-light">Info Dikjut</a>
+          <a href="#daftar" class="btn btn-accent">Cara mendaftar</a>
+          <a href="#alur" class="btn btn-ghost-light">Lihat alur</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="clean-wrap">
+      <div class="clean-facts-row">
+        <div class="clean-fact-item">
+          <p>Untuk mahasiswa UNM</p>
+        </div>
+        <div class="clean-fact-item">
+          <p>Tanpa biaya daftar</p>
+        </div>
+        <div class="clean-fact-item">
+          <p>Pelatihan teori &amp; lapangan</p>
+        </div>
+        <div class="clean-fact-item">
+          <p>Menuju Anggota Muda</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="clean-wrap" aria-label="Isi panduan Diksar">
+      <ul class="guide-links">
+        <li><a href="#syarat">Syarat</a></li>
+        <li><a href="#alur">Tahapan</a></li>
+        <li><a href="#hasil">Setelah Diksar</a></li>
+        <li><a href="#daftar">Cara daftar</a></li>
+      </ul>
+    </nav>
+
+    <section class="clean-wrap clean-pad" id="syarat">
+      <div class="clean-intro">
+        <h2 class="clean-h2">Syarat pendaftaran</h2>
+      </div>
+      <ul id="render-diksar-syarat" class="check-list max-w-2xl"></ul>
+    </section>
+
+    <section id="alur" class="clean-band">
+      <div class="clean-wrap clean-pad">
+        <div class="clean-intro">
+          <h2 class="clean-h2">Alur Diksar</h2>
+        </div>
+        <div id="render-diksar-alur" class="clean-steps"></div>
+      </div>
+    </section>
+
+    <section class="clean-wrap clean-pad" id="hasil">
+      <div class="clean-split" style="align-items: center;">
+        <div>
+          <p class="clean-label">Yang didapat</p>
+          <h2 class="clean-h2">Setelah melewati Diksar</h2>
+          <ul id="render-diksar-benefit" class="check-list"></ul>
+          <a href="dikjut.html" class="clean-link">Lanjut ke Dikjut →</a>
+        </div>
+        <img
+          class="clean-split-img"
+          src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?w=1000&q=80&auto=format&fit=crop"
+          alt="Suasana perkemahan"
+          loading="lazy">
+      </div>
+    </section>
+
+    <section id="daftar" class="clean-cta-section">
+      <div class="clean-wrap">
+        <div class="clean-center">
+          <p class="clean-label clean-label-light">Pendaftaran</p>
+          <h2 class="clean-h2 clean-h2-light">Cara mendaftar Diksar</h2>
+          <p class="clean-text clean-text-light">
+            Hubungi pengurus melalui Instagram resmi atau datang ke sekretariat untuk menanyakan jadwal dan mendaftar.
+          </p>
+          <div class="clean-actions">
+            <a href="https://instagram.com/dhinakara.adventure" target="_blank" rel="noopener" class="btn btn-accent">Hubungi via Instagram</a>
+            <a href="kontak.html" class="btn btn-ghost-light">Lokasi sekretariat</a>
+            <a href="dikjut.html" class="btn btn-ghost-light">Info Dikjut</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner clean-wrap">
