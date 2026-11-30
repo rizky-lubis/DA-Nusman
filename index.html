@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -76,33 +76,28 @@
   </header>
 
   <main id="isi-utama" tabindex="-1">
-    <section class="field-hero" aria-labelledby="judul-beranda">
-      <img id="hero-image" class="field-hero-image" src="assets/img/hero-gunung.webp" alt="" fetchpriority="high" width="1600" height="1067">
-      <div class="clean-wrap field-hero-content">
-        <p class="field-kicker">UKM Pencinta Alam Universitas Nusa Mandiri</p>
-        <h1 id="judul-beranda">Dhinakara<br>Adventure</h1>
-        <p class="field-lead">Belajar berkegiatan di alam bebas, peduli lingkungan, dan tumbuh bersama mahasiswa UNM.</p>
+    <section class="clean-wrap field-hero" aria-labelledby="judul-beranda">
+      <div class="field-hero-content">
+        <p class="field-kicker">UKM pencinta alam Universitas Nusa Mandiri</p>
+        <h1 id="judul-beranda">Dhinakara Adventure</h1>
+        <p class="field-lead">Di Dhinakara, mahasiswa UNM belajar mendaki, memanjat, dan berarung jeram bersama.</p>
         <div class="field-actions">
-          <a href="diksar.html" class="btn btn-accent">Panduan Diksar</a>
-          <a href="#agenda" class="btn btn-ghost-light">Lihat agenda</a>
+          <a href="diksar.html" class="btn btn-primary">Panduan Diksar</a>
+          <a href="#agenda" class="field-text-link">Lihat agenda</a>
         </div>
       </div>
-      <div class="clean-wrap field-hero-controls" id="hero-dots" role="group" aria-label="Pilih foto sampul" hidden></div>
+      <div class="field-hero-photo">
+        <img id="hero-image" class="field-hero-image" src="assets/img/hero-gunung.webp" alt="Pegunungan di bawah langit terbuka" fetchpriority="high" width="1600" height="1067">
+        <div class="field-hero-controls" id="hero-dots" role="group" aria-label="Pilih foto sampul" hidden></div>
+      </div>
     </section>
 
-    <nav class="clean-wrap field-shortcuts" aria-label="Akses cepat">
-      <a href="diksar.html#syarat">
-        <span>Syarat bergabung</span>
-        <small>Yang perlu disiapkan peserta Diksar</small>
-      </a>
-      <a href="kegiatan.html">
-        <span>Jelajahi kegiatan</span>
-        <small>Latihan, ekspedisi, dan kabar UKM</small>
-      </a>
-      <a href="kontak.html">
-        <span>Hubungi pengurus</span>
-        <small>Kontak resmi dan lokasi sekretariat</small>
-      </a>
+    <nav class="clean-wrap" aria-label="Akses cepat">
+      <ul class="field-shortcuts">
+        <li><a href="diksar.html#syarat">Syarat bergabung</a></li>
+        <li><a href="kegiatan.html">Kegiatan UKM</a></li>
+        <li><a href="kontak.html">Kontak pengurus</a></li>
+      </ul>
     </nav>
 
     <section class="clean-wrap clean-pad field-updates" aria-label="Kabar dan agenda">
@@ -118,18 +113,15 @@
         <h2 class="clean-h2">Agenda mendatang</h2>
         <div id="render-events" class="club-agenda"></div>
         <noscript><p>Hubungi pengurus untuk mengetahui jadwal terbaru.</p></noscript>
-        <a href="kontak.html" class="clean-link">Konfirmasi jadwal ke pengurus</a>
+        <a href="kontak.html" class="clean-link">Tanya jadwal ke pengurus</a>
       </section>
     </section>
 
     <section class="clean-band field-divisions" id="tentang">
       <div class="clean-wrap clean-pad">
         <div class="clean-row-head">
-          <div>
-            <h2 class="clean-h2">Divisi Dhinakara Adventure</h2>
-            <p class="clean-text">Temukan kegiatan yang ingin kamu pelajari bersama DA.</p>
-          </div>
-          <a href="profil.html" class="clean-link">Kenali UKM</a>
+          <h2 class="clean-h2">Divisi kami</h2>
+          <a href="profil.html" class="clean-link">Profil UKM</a>
         </div>
         <div id="render-divisions-cards" class="clean-divs club-div-grid"></div>
       </div>
@@ -146,12 +138,12 @@
     <section class="clean-cta-section field-join">
       <div class="clean-wrap clean-cta-box">
         <div>
-          <h2 class="clean-h2 clean-h2-light">Mulai dari Pendidikan Dasar</h2>
-          <p class="clean-text clean-text-light">Diksar adalah jalur bagi mahasiswa aktif UNM untuk menjadi Anggota Muda. Cek syarat dan tahapan sebelum menghubungi pengurus.</p>
+          <h2 class="clean-h2">Ingin ikut Diksar?</h2>
+          <p class="clean-text">Mahasiswa aktif UNM bisa menghubungi pengurus untuk menanyakan jadwal dan cara mendaftar.</p>
         </div>
         <div class="field-actions">
-          <a href="diksar.html#daftar" class="btn btn-accent">Cara daftar Diksar</a>
-          <a href="dikjut.html" class="btn btn-ghost-light">Info Dikjut</a>
+          <a href="diksar.html#daftar" class="btn btn-primary">Cara daftar Diksar</a>
+          <a href="dikjut.html" class="field-text-link">Info Dikjut</a>
         </div>
       </div>
     </section>
