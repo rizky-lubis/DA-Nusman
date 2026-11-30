@@ -42,7 +42,7 @@
   <header id="navbar" class="sticky top-0 z-40">
     <nav class="clean-wrap flex items-center justify-between h-16" aria-label="Navigasi utama">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="assets/img/logo.png" alt="Logo Dhinakara Adventure" class="w-9 h-9 rounded-full object-cover">
+        <img src="assets/img/logo.png" alt="" class="w-9 h-9 rounded-full object-cover" width="36" height="36">
         <div>
           <div class="brand-name">Dhinakara Adventure</div>
           <div class="brand-sub hidden sm:block">UKM · Universitas Nusa Mandiri</div>
@@ -57,13 +57,14 @@
         <a href="kontak.html" class="nav-link">Kontak</a>
         <a href="diksar.html" class="btn btn-primary !py-2 !px-3.5 text-sm">Info Diksar</a>
       </div>
-      <button id="menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu" class="lg:hidden w-10 h-10 grid place-items-center">
-        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      <button id="menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu" class="mobile-menu-toggle lg:hidden">
+        <span id="menu-label">Menu</span>
+        <svg id="menu-icon-open" class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </nav>
     <div id="mobile-menu" class="hidden lg:hidden">
-      <div class="clean-wrap py-4 flex flex-col gap-3">
+      <nav class="clean-wrap mobile-menu-links" aria-label="Navigasi seluler">
         <a href="index.html" class="active" aria-current="page">Beranda</a>
         <a href="profil.html">Profil</a>
         <a href="kegiatan.html">Kegiatan</a>
@@ -71,18 +72,18 @@
         <a href="dikjut.html">Dikjut</a>
         <a href="kontak.html">Kontak</a>
         <a href="diksar.html" class="btn btn-primary justify-center mt-1">Info Diksar</a>
-      </div>
+      </nav>
     </div>
   </header>
 
   <main id="isi-utama" tabindex="-1">
     <section class="clean-wrap field-hero" aria-labelledby="judul-beranda">
       <div class="field-hero-content">
-        <p class="field-kicker">UKM pencinta alam Universitas Nusa Mandiri</p>
+        <p class="field-kicker">UKM Pencinta Alam</p>
         <h1 id="judul-beranda">Dhinakara Adventure</h1>
-        <p class="field-lead">Di Dhinakara, mahasiswa UNM belajar mendaki, memanjat, dan berarung jeram bersama.</p>
+        <p class="field-lead">Tempat mahasiswa Universitas Nusa Mandiri belajar mendaki, panjat tebing, dan arung jeram bersama.</p>
         <div class="field-actions">
-          <a href="diksar.html" class="btn btn-primary">Panduan Diksar</a>
+          <a href="diksar.html" class="btn btn-primary">Cara ikut Diksar</a>
           <a href="#agenda" class="field-text-link">Lihat agenda</a>
         </div>
       </div>
@@ -94,9 +95,9 @@
 
     <nav class="clean-wrap" aria-label="Akses cepat">
       <ul class="field-shortcuts">
-        <li><a href="diksar.html#syarat">Syarat bergabung</a></li>
-        <li><a href="kegiatan.html">Kegiatan UKM</a></li>
-        <li><a href="kontak.html">Kontak pengurus</a></li>
+        <li><a href="profil.html">Kenali UKM<span>Profil, kampus, dan pengurus</span></a></li>
+        <li><a href="kegiatan.html#jelajahi">Jelajahi kegiatan<span>Kabar dan catatan lapangan</span></a></li>
+        <li><a href="kontak.html">Hubungi kami<span>Kontak dan lokasi sekretariat</span></a></li>
       </ul>
     </nav>
 
@@ -120,8 +121,7 @@
     <section class="clean-band field-divisions" id="tentang">
       <div class="clean-wrap clean-pad">
         <div class="clean-row-head">
-          <h2 class="clean-h2">Divisi kami</h2>
-          <a href="profil.html" class="clean-link">Profil UKM</a>
+          <h2 class="clean-h2">Pilih kegiatan yang kamu minati</h2>
         </div>
         <div id="render-divisions-cards" class="clean-divs club-div-grid"></div>
       </div>

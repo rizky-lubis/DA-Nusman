@@ -40,6 +40,7 @@
   onScrollNav();
 
   var menuBtn = document.getElementById("menu-btn");
+  var menuLabel = document.getElementById("menu-label");
   var mobileMenu = document.getElementById("mobile-menu");
   var menuIconOpen = document.getElementById("menu-icon-open");
   var menuIconClose = document.getElementById("menu-icon-close");
@@ -49,6 +50,7 @@
       mobileMenu.classList.toggle("hidden", !isOpen);
       menuBtn.setAttribute("aria-expanded", String(isOpen));
       menuBtn.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
+      if (menuLabel) menuLabel.textContent = isOpen ? "Tutup" : "Menu";
       if (menuIconOpen) menuIconOpen.classList.toggle("hidden", isOpen);
       if (menuIconClose) menuIconClose.classList.toggle("hidden", !isOpen);
     }
@@ -77,7 +79,10 @@
   onToTop();
   if (toTop) {
     toTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      var home = navbar && navbar.querySelector("nav > a");
+      if (home) home.focus({ preventScroll: true });
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
     });
   }
 
@@ -156,6 +161,10 @@
     run();
   }
 
+  function isActivityIndex(link) {
+    return /^(?:\.\/)?kegiatan(?:\.html)?\/?$/.test(link || "");
+  }
+
   function newsCard(n) {
     return (
       '<article class="news-card news-filter-item" data-category="' +
@@ -173,9 +182,7 @@
       "</div>" +
       '<div class="body">' +
       '<div class="news-meta">' +
-      n.date +
-      " · " +
-      n.location +
+      [n.category, n.date, n.location].filter(Boolean).join(" · ") +
       "</div>" +
       "<h3>" +
       n.title +
@@ -183,9 +190,9 @@
       "<p>" +
       n.excerpt +
       "</p>" +
-      '<a href="' +
-      n.link +
-      '" class="more">Baca selengkapnya →</a>' +
+      (n.link && !isActivityIndex(n.link)
+        ? '<a href="' + n.link + '" class="more">Lihat informasi</a>'
+        : "") +
       "</div></article>"
     );
   }
@@ -200,6 +207,9 @@
       return;
     }
     DATA.news.slice(0, isClub ? 4 : 3).forEach(function (n, i) {
+      var destination = !n.link || isActivityIndex(n.link)
+        ? "kegiatan.html?q=" + encodeURIComponent(n.title) + "#jelajahi"
+        : n.link;
       var w = document.createElement("div");
       w.setAttribute("data-aos", "fade-up");
       w.setAttribute("data-aos-delay", String(i * 60));
@@ -207,7 +217,7 @@
         w.className = "club-news-item";
         w.innerHTML =
           '<a href="' +
-          n.link +
+          destination +
           '">' +
           '<span class="club-news-date">' +
           n.date +
@@ -231,7 +241,7 @@
           n.category +
           "</div>" +
           "<h3><a href=\"" +
-          n.link +
+          destination +
           '">' +
           n.title +
           "</a></h3>" +
@@ -249,9 +259,7 @@
   function renderNewsAll() {
     var box = document.getElementById("render-news-all");
     if (!box || !window.DATA) return;
-    DATA.news.forEach(function (n) {
-      box.innerHTML += newsCard(n);
-    });
+    box.innerHTML = DATA.news.map(newsCard).join("");
   }
 
   function badge(s) {
@@ -509,29 +517,31 @@
   function renderGallery() {
     var box = document.getElementById("render-gallery");
     if (!box || !window.DATA) return;
-    DATA.gallery.forEach(function (g, i) {
-      var el = document.createElement("div");
-      el.className = "gallery-item";
-      el.setAttribute("data-category", g.category);
-      el.setAttribute("data-aos", "fade-up");
-      el.setAttribute("data-aos-delay", String((i % 3) * 60));
-      el.innerHTML =
-        '<a href="' +
-        g.src +
-        '" class="glightbox" data-gallery="dhinakara">' +
-        '<img src="' +
-        g.src +
-        '" alt="' +
-        g.caption +
-        '" loading="lazy">' +
-        '<div class="gallery-overlay"><span>' +
-        g.caption +
-        " · " +
-        g.category +
-        "</span></div></a>";
-      box.appendChild(el);
+    DATA.gallery.forEach(function (g) {
+      var item = document.createElement("figure");
+      item.className = "gallery-item";
+      item.dataset.category = g.category || "";
+
+      var link = document.createElement("a");
+      link.href = g.src;
+      link.className = "glightbox";
+      link.dataset.gallery = "dhinakara";
+      var caption = g.caption || g.category || "Foto kegiatan";
+      link.setAttribute("aria-label", "Perbesar foto: " + caption);
+
+      var image = document.createElement("img");
+      image.src = g.src;
+      image.alt = caption;
+      image.loading = "lazy";
+      link.appendChild(image);
+
+      var description = document.createElement("figcaption");
+      description.textContent = caption;
+
+      item.appendChild(link);
+      item.appendChild(description);
+      box.appendChild(item);
     });
-    initLightbox();
   }
 
   function renderHomeGallery() {
@@ -574,16 +584,15 @@
     initLightbox();
   }
 
-  var lightboxReady = false;
+  var lightbox;
   function initLightbox() {
-    if (lightboxReady || !window.GLightbox) return;
+    if (lightbox || !window.GLightbox) return;
     if (!document.querySelector(".glightbox")) return;
-    GLightbox({
-      selector: ".glightbox",
+    lightbox = GLightbox({
+      selector: ".glightbox:not([data-filtered])",
       touchNavigation: true,
       loop: true,
     });
-    lightboxReady = true;
   }
 
   function initHeroSlideshow() {
@@ -630,23 +639,103 @@
     update();
   }
 
-  function initFilter(containerId, btnSel, itemSel) {
+  function initFilter(containerId, itemSelector) {
     var container = document.getElementById(containerId);
     if (!container) return;
-    var btns = document.querySelectorAll(btnSel);
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        btns.forEach(function (x) {
-          x.classList.remove("active");
-        });
-        b.classList.add("active");
-        var f = b.dataset.filter;
-        container.querySelectorAll(itemSel).forEach(function (it) {
-          var cat = it.dataset.category;
-          it.style.display = f === "all" || cat === f ? "" : "none";
-        });
+
+    var section = container.closest(".browse-section");
+    var controls = section.querySelector(".browse-filters");
+    var search = section.querySelector("[data-browse-search]");
+    var status = section.querySelector("[data-browse-status]");
+    var reset = section.querySelector("[data-browse-reset]");
+    var label = section.dataset.browseLabel;
+    var items = Array.from(container.querySelectorAll(itemSelector));
+    var buttons = Array.from(controls.querySelectorAll("[data-filter]"));
+
+    var categories = new Set(buttons.map(function (button) {
+      return button.dataset.filter;
+    }));
+    var available = items.map(function (item) { return item.dataset.category; });
+    if (search) {
+      (DATA.divisions || []).forEach(function (division) {
+        available.push(typeof division === "string" ? division : division.name);
+      });
+    }
+    available.forEach(function (category) {
+      if (!category || categories.has(category)) return;
+      categories.add(category);
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter-btn";
+      button.dataset.filter = category;
+      button.textContent = category;
+      controls.appendChild(button);
+      buttons.push(button);
+    });
+
+    var url = new URL(window.location.href);
+    var category = categories.has(url.searchParams.get("kategori"))
+      ? url.searchParams.get("kategori")
+      : "all";
+    if (search) search.value = url.searchParams.get("q") || "";
+
+    function applyFilters(updateUrl) {
+      var query = search ? search.value.trim() : "";
+      var terms = query.toLocaleLowerCase("id").split(/\s+/);
+      var count = 0;
+
+      buttons.forEach(function (button) {
+        var selected = button.dataset.filter === category;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+
+      items.forEach(function (item) {
+        var itemCategory = item.dataset.category || "";
+        var text = (itemCategory + " " + item.textContent).toLocaleLowerCase("id");
+        var matches = (category === "all" || itemCategory === category) &&
+          terms.every(function (term) { return text.includes(term); });
+        item.hidden = !matches;
+        if (matches) count += 1;
+
+        var photo = item.querySelector(".glightbox");
+        if (photo) photo.toggleAttribute("data-filtered", !matches);
+      });
+
+      var filtered = category !== "all" || Boolean(query);
+      status.textContent = count
+        ? count + " " + label + " ditemukan"
+        : filtered
+          ? "Tidak ada " + label + " yang cocok. Coba kategori atau kata kunci lain."
+          : "Belum ada " + label + " yang ditampilkan.";
+      reset.hidden = !filtered || count > 0;
+      if (lightbox && !search) lightbox.reload();
+
+      if (updateUrl) {
+        if (category === "all") url.searchParams.delete("kategori");
+        else url.searchParams.set("kategori", category);
+        if (query) url.searchParams.set("q", query);
+        else url.searchParams.delete("q");
+        // Use the current fragment so filtering doesn't undo an in-page jump.
+        url.hash = window.location.hash;
+        window.history.replaceState(null, "", url);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        category = button.dataset.filter;
+        applyFilters(true);
       });
     });
+    if (search) search.addEventListener("input", function () { applyFilters(true); });
+    reset.addEventListener("click", function () {
+      category = "all";
+      if (search) search.value = "";
+      applyFilters(true);
+      (search || buttons[0]).focus();
+    });
+    applyFilters(false);
   }
 
   function renderTimeline() {
@@ -918,19 +1007,24 @@
       if (!isClub) el.href = "profil.html";
       if (isClub) {
         el.className = "clean-div";
-        el.setAttribute("data-aos", "fade-up");
-        el.setAttribute("data-aos-delay", String(i * 70));
-        el.innerHTML =
-          '<img src="' +
-          img +
-          '" alt="' +
-          name +
-          '" loading="lazy">' +
-          "<h3>" +
-          name +
-          "</h3><p>" +
-          desc +
-          "</p>";
+        if (img) {
+          var photo = document.createElement("img");
+          photo.src = img;
+          photo.alt = "";
+          photo.loading = "lazy";
+          el.appendChild(photo);
+        }
+        var title = document.createElement("h3");
+        var link = document.createElement("a");
+        link.href = "kegiatan.html?kategori=" + encodeURIComponent(name) + "#jelajahi";
+        link.textContent = name;
+        title.appendChild(link);
+        el.appendChild(title);
+        if (desc) {
+          var paragraph = document.createElement("p");
+          paragraph.textContent = desc;
+          el.appendChild(paragraph);
+        }
       } else if (isTrail) {
         el.className = "trail-card";
         el.innerHTML =
@@ -1008,8 +1102,9 @@
     renderDikjut();
     renderDivisions();
     renderDivisionsCards();
-    initFilter("render-gallery", ".filter-gallery", ".gallery-item");
-    initFilter("render-news-all", ".filter-news", ".news-filter-item");
+    initFilter("render-gallery", ".gallery-item");
+    initLightbox();
+    initFilter("render-news-all", ".news-filter-item");
   }
 
   initScrollProgress();
