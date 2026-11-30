@@ -2893,3 +2893,246 @@ label { font-size: 0.88rem; font-weight: 650; color: var(--ink); }
   .clean-cta-section { padding: 2.75rem 0; }
   .clean-center .clean-actions { align-items: stretch; }
 }
+
+/* Public navigation and homepage */
+.clean-home,
+.clean-page {
+  --field-paper: #faf9f4;
+  --field-forest: #153629;
+  --field-ink: #192d23;
+  --field-gold: #f0ce67;
+  background: var(--field-paper);
+}
+
+.clean-home #navbar,
+.clean-page #navbar {
+  background: var(--field-paper);
+  border-color: #e4e5db;
+}
+
+.clean-home #navbar .btn-primary,
+.clean-page #navbar .btn-primary {
+  background: var(--field-forest);
+  border-color: var(--field-forest);
+}
+
+.clean-home .nav-link[aria-current="page"],
+.clean-page .nav-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: #876718;
+  text-underline-offset: 0.45em;
+}
+
+.clean-home :focus-visible,
+.clean-page :focus-visible {
+  outline: 2px solid #897000;
+  outline-offset: 4px;
+}
+
+.clean-home [id],
+.clean-page section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--field-paper);
+  color: var(--field-ink);
+}
+
+.skip-link:not(:focus) { transform: translateY(-200%); }
+
+.field-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: clamp(29rem, 68vh, 41rem);
+  background: var(--field-forest);
+  color: #fff;
+  overflow: hidden;
+}
+
+.field-hero-image,
+.field-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.field-hero-image {
+  object-fit: cover;
+  object-position: 56% 45%;
+  z-index: -2;
+}
+
+.field-hero::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(10, 27, 20, 0.94), rgba(11, 29, 22, 0.72) 35%, rgba(11, 29, 22, 0.11) 92%),
+    linear-gradient(0deg, rgba(10, 27, 20, 0.68), transparent 45%);
+}
+
+.field-hero-content {
+  padding-top: 3.5rem;
+  padding-bottom: 5.25rem;
+}
+
+.field-kicker {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffdf83;
+  margin-bottom: 0.8rem;
+}
+
+.field-hero h1 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(3.15rem, 10vw, 8.25rem);
+  font-weight: 800;
+  line-height: 0.83;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.field-lead {
+  max-width: 30rem;
+  font-size: clamp(1rem, 2.3vw, 1.27rem);
+  line-height: 1.5;
+  color: #f5f6ef;
+  margin: 1.35rem 0 1.55rem;
+}
+
+.field-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.clean-home .btn-accent,
+.clean-page .btn-accent {
+  background: var(--field-gold);
+  border-color: var(--field-gold);
+  color: var(--field-ink);
+}
+
+.field-hero :focus-visible,
+.field-join :focus-visible {
+  outline-color: #fff;
+}
+
+.field-hero-controls:not([hidden]) {
+  position: absolute;
+  inset: auto 0 1.1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.field-hero-controls button {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+}
+
+.field-hero-controls button::after {
+  content: "";
+  position: absolute;
+  inset: 0.85rem 0.2rem;
+  border: 1px solid #fff;
+  border-radius: 99px;
+}
+
+.field-hero-controls button[aria-pressed="true"]::after {
+  background: var(--field-gold);
+  border-color: var(--field-gold);
+}
+
+.field-shortcuts {
+  display: grid;
+  border-bottom: 1px solid #d8ded5;
+}
+
+.field-shortcuts a {
+  display: grid;
+  align-content: center;
+  min-height: 5.35rem;
+  padding-block: 0.85rem;
+  color: var(--field-ink);
+}
+
+.field-shortcuts a + a { border-top: 1px solid #d8ded5; }
+
+.field-shortcuts span {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.field-shortcuts small {
+  color: #4c5e51;
+  font-size: 0.9375rem;
+}
+
+.field-shortcuts a:hover span,
+.field-updates h3 a:hover { text-decoration: underline; }
+
+.field-updates {
+  display: grid;
+  align-items: start;
+  gap: 2.5rem;
+}
+
+.field-updates .dispatch-list { margin-top: 1rem; }
+.field-updates .dispatch-row { grid-template-columns: minmax(4rem, 24%) minmax(0, 1fr); }
+.field-updates .dispatch-thumb { border-radius: 0.3rem; }
+.field-updates .dispatch-body h3 { font-family: "Source Serif 4", Georgia, serif; }
+.field-updates .dispatch-body p { font-size: 1rem; }
+
+.field-agenda {
+  background: #edf0e7;
+  border: 1px solid #d8ded5;
+  border-radius: 0.45rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.field-agenda .club-agenda { margin-top: 1rem; }
+.field-agenda .club-agenda-item { grid-template-columns: minmax(4rem, auto) minmax(0, 1fr); }
+.field-agenda .club-agenda-item p,
+.field-agenda .club-agenda-date span { font-size: 0.875rem; }
+.field-agenda .club-agenda-date { max-width: 5.25rem; overflow-wrap: anywhere; }
+.field-agenda .agenda-notice { padding-block: 0.75rem; }
+.field-agenda h3.agenda-notice { font-weight: 700; }
+
+.field-divisions { background: #ecf0e6; }
+.field-divisions .clean-text { margin-top: 0.4rem; }
+.field-divisions .clean-div img,
+.field-gallery img { border-radius: 0.4rem; }
+.field-divisions .clean-div p { font-size: 1rem; }
+.field-join { background: var(--field-forest); }
+
+@media (min-width: 650px) {
+  .field-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .field-shortcuts a + a {
+    border-top: 0;
+    border-left: 1px solid #d8ded5;
+    padding-left: 1.25rem;
+    margin-left: 0.75rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .field-updates { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .field-hero::after {
+    background: linear-gradient(0deg, rgba(10, 27, 20, 0.96), rgba(10, 27, 20, 0.72) 57%, rgba(10, 27, 20, 0.15));
+  }
+  .field-updates .dispatch-row { gap: 0.65rem; }
+}

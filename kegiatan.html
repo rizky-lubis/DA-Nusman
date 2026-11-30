@@ -38,7 +38,7 @@
 <body class="font-body bg-bg text-ink antialiased clean-page">
 
   <header id="navbar" class="sticky top-0 z-40">
-    <nav class="clean-wrap flex items-center justify-between h-16">
+    <nav class="clean-wrap flex items-center justify-between h-16" aria-label="Navigasi utama">
       <a href="index.html" class="flex items-center gap-3">
         <img src="assets/img/logo.png" alt="Logo Dhinakara Adventure" class="w-9 h-9 rounded-full object-cover">
         <div>
@@ -49,14 +49,13 @@
       <div class="hidden lg:flex items-center gap-6">
         <a href="index.html" class="nav-link">Beranda</a>
         <a href="profil.html" class="nav-link">Profil</a>
-        <a href="kegiatan.html" class="nav-link active">Kegiatan</a>
+        <a href="kegiatan.html" class="nav-link active" aria-current="page">Kegiatan</a>
         <a href="galeri.html" class="nav-link">Galeri</a>
-        <a href="diksar.html" class="nav-link">Diksar</a>
         <a href="dikjut.html" class="nav-link">Dikjut</a>
         <a href="kontak.html" class="nav-link">Kontak</a>
-        <a href="diksar.html" class="btn btn-primary !py-2 !px-3.5 text-sm">Daftar Diksar</a>
+        <a href="diksar.html" class="btn btn-primary !py-2 !px-3.5 text-sm">Info Diksar</a>
       </div>
-      <button id="menu-btn" aria-expanded="false" aria-label="Buka menu" class="lg:hidden w-10 h-10 grid place-items-center">
+      <button id="menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu" class="lg:hidden w-10 h-10 grid place-items-center">
         <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -65,12 +64,11 @@
       <div class="clean-wrap py-4 flex flex-col gap-3">
         <a href="index.html">Beranda</a>
         <a href="profil.html">Profil</a>
-        <a href="kegiatan.html" class="active">Kegiatan</a>
+        <a href="kegiatan.html" class="active" aria-current="page">Kegiatan</a>
         <a href="galeri.html">Galeri</a>
-        <a href="diksar.html">Diksar</a>
         <a href="dikjut.html">Dikjut</a>
         <a href="kontak.html">Kontak</a>
-        <a href="diksar.html" class="btn btn-primary justify-center mt-1">Daftar Diksar</a>
+        <a href="diksar.html" class="btn btn-primary justify-center mt-1">Info Diksar</a>
       </div>
     </div>
   </header>
@@ -109,7 +107,7 @@
         </div>
         <div class="clean-actions">
           <a href="index.html#agenda" class="btn btn-accent">Lihat agenda</a>
-          <a href="diksar.html" class="btn btn-ghost-light">Daftar Diksar</a>
+          <a href="diksar.html" class="btn btn-ghost-light">Info Diksar</a>
         </div>
       </div>
     </div>

@@ -38,7 +38,7 @@
 <body class="font-body bg-bg text-ink antialiased clean-page">
 
   <header id="navbar" class="sticky top-0 z-40">
-    <nav class="clean-wrap flex items-center justify-between h-16">
+    <nav class="clean-wrap flex items-center justify-between h-16" aria-label="Navigasi utama">
       <a href="index.html" class="flex items-center gap-3">
         <img src="assets/img/logo.png" alt="Logo Dhinakara Adventure" class="w-9 h-9 rounded-full object-cover">
         <div>
@@ -51,12 +51,11 @@
         <a href="profil.html" class="nav-link">Profil</a>
         <a href="kegiatan.html" class="nav-link">Kegiatan</a>
         <a href="galeri.html" class="nav-link">Galeri</a>
-        <a href="diksar.html" class="nav-link active">Diksar</a>
         <a href="dikjut.html" class="nav-link">Dikjut</a>
         <a href="kontak.html" class="nav-link">Kontak</a>
         <a href="#daftar" class="btn btn-primary !py-2 !px-3.5 text-sm">Daftar sekarang</a>
       </div>
-      <button id="menu-btn" aria-expanded="false" aria-label="Buka menu" class="lg:hidden w-10 h-10 grid place-items-center">
+      <button id="menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu" class="lg:hidden w-10 h-10 grid place-items-center">
         <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -67,7 +66,6 @@
         <a href="profil.html">Profil</a>
         <a href="kegiatan.html">Kegiatan</a>
         <a href="galeri.html">Galeri</a>
-        <a href="diksar.html" class="active">Diksar</a>
         <a href="dikjut.html">Dikjut</a>
         <a href="kontak.html">Kontak</a>
         <a href="#daftar" class="btn btn-primary justify-center mt-1">Daftar sekarang</a>
@@ -114,7 +112,7 @@
     </div>
   </section>
 
-  <section class="clean-wrap clean-pad">
+  <section class="clean-wrap clean-pad" id="syarat">
     <div class="clean-intro">
       <p class="clean-label">Syarat</p>
       <h2 class="clean-h2">Syarat pendaftaran</h2>
@@ -154,7 +152,7 @@
         <p class="clean-label clean-label-light">Pendaftaran</p>
         <h2 class="clean-h2 clean-h2-light">Cara mendaftar Diksar</h2>
         <p class="clean-text clean-text-light">
-          Data pribadi tidak dikumpulkan lewat situs. Informasi dan pendaftaran melalui sekretariat atau Instagram resmi UKM.
+          Hubungi pengurus melalui Instagram resmi atau datang ke sekretariat untuk menanyakan jadwal dan mendaftar.
         </p>
         <div class="clean-actions">
           <a href="https://instagram.com/dhinakara.adventure" target="_blank" rel="noopener" class="btn btn-accent">Hubungi via Instagram</a>

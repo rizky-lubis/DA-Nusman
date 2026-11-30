@@ -45,21 +45,27 @@
   var menuIconClose = document.getElementById("menu-icon-close");
 
   if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener("click", function () {
-      var isOpen = !mobileMenu.classList.contains("hidden");
-      isOpen = !isOpen;
+    function setMenuOpen(isOpen) {
       mobileMenu.classList.toggle("hidden", !isOpen);
-      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
       if (menuIconOpen) menuIconOpen.classList.toggle("hidden", isOpen);
       if (menuIconClose) menuIconClose.classList.toggle("hidden", !isOpen);
+    }
+
+    menuBtn.addEventListener("click", function () {
+      setMenuOpen(mobileMenu.classList.contains("hidden"));
     });
     mobileMenu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () {
-        mobileMenu.classList.add("hidden");
-        menuBtn.setAttribute("aria-expanded", "false");
-        if (menuIconOpen) menuIconOpen.classList.remove("hidden");
-        if (menuIconClose) menuIconClose.classList.add("hidden");
+        setMenuOpen(false);
       });
+    });
+    navbar.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
     });
   }
 
@@ -189,6 +195,10 @@
     if (!box || !window.DATA) return;
     var isDispatch = box.classList.contains("dispatch-list");
     var isClub = box.classList.contains("club-news-list");
+    if (!DATA.news.length) {
+      box.textContent = "Belum ada kabar kegiatan.";
+      return;
+    }
     DATA.news.slice(0, isClub ? 4 : 3).forEach(function (n, i) {
       var w = document.createElement("div");
       w.setAttribute("data-aos", "fade-up");
@@ -211,11 +221,9 @@
       } else if (isDispatch) {
         w.className = "dispatch-row";
         w.innerHTML =
-          '<a href="' +
-          n.link +
-          '" class="dispatch-thumb"><img src="' +
+          '<div class="dispatch-thumb"><img src="' +
           n.image +
-          '" alt="" loading="lazy"></a>' +
+          '" alt="" loading="lazy"></div>' +
           '<div class="dispatch-body">' +
           '<div class="news-meta">' +
           n.date +
@@ -256,10 +264,53 @@
     var box = document.getElementById("render-events");
     if (!box || !window.DATA) return;
     var isClub = box.classList.contains("club-agenda");
-    DATA.events.forEach(function (e, i) {
-      var parts = e.date.split(" ");
-      var day = parts[0];
+    var months = "jan feb mar apr mei jun jul agu sep okt nov des".split(" ");
+    var today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jakarta" }).format(new Date());
+    var upcoming = [];
+    var unconfirmed = [];
+    (DATA.events || []).forEach(function (event) {
+      if (event.status === "selesai") return;
+      var date = (event.date || "").trim();
+      var iso = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      var local = date.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+([a-z]+)\.?\s+(\d{4})$/i);
+      var month = local ? months.indexOf(local[3].toLowerCase().slice(0, 3)) + 1 : 0;
+      if (local && /^(ags|aug)/i.test(local[3])) month = 8;
+      var start = iso ? date : local && month &&
+        local[4] + "-" + String(month).padStart(2, "0") + "-" + local[1].padStart(2, "0");
+      var end = start && local && local[2] ? start.slice(0, 8) + local[2].padStart(2, "0") : start;
+      var startDate = new Date(start + "T00:00:00Z");
+      var endDate = new Date(end + "T00:00:00Z");
+      var valid = Number.isFinite(startDate.getTime()) &&
+        Number.isFinite(endDate.getTime()) &&
+        startDate.toISOString().slice(0, 10) === start &&
+        endDate.toISOString().slice(0, 10) === end &&
+        end >= start;
+      if (!valid) {
+        unconfirmed.push(event);
+      } else if (end >= today) {
+        upcoming.push({ event: event, start: start });
+      }
+    });
+    upcoming.sort(function (a, b) { return a.start.localeCompare(b.start); });
+    if (!upcoming.length) {
+      var notice = document.createElement("p");
+      notice.className = "agenda-notice";
+      notice.textContent = "Belum ada agenda mendatang dengan tanggal yang tercantum.";
+      box.appendChild(notice);
+    }
+    var entries = upcoming.map(function (item) { return item.event; });
+    var heading;
+    if (unconfirmed.length) {
+      heading = document.createElement("h3");
+      heading.className = "agenda-notice";
+      heading.textContent = "Jadwal perlu dikonfirmasi";
+    }
+    entries.concat(unconfirmed).forEach(function (e, i) {
+      if (i === entries.length) box.appendChild(heading);
+      var parts = (e.date || "TBD").split(" ");
       var rest = parts.slice(1).join(" ");
+      var day = rest ? parts[0] : "Jadwal";
+      if (!rest) rest = e.date || "Belum tersedia";
       var row = document.createElement("div");
       row.setAttribute("data-aos", "fade-up");
       row.setAttribute("data-aos-delay", String(i * 40));
@@ -536,86 +587,34 @@
   }
 
   function initHeroSlideshow() {
-    var root = document.getElementById("hero-slides");
-    var dots = document.getElementById("hero-dots");
-    var label = document.getElementById("hero-label");
-    if (!root || !window.DATA || !DATA.heroSlides || !DATA.heroSlides.length) return;
+    var image = document.getElementById("hero-image");
+    var controls = document.getElementById("hero-dots");
+    if (!image || !controls || !window.DATA) return;
 
-    var slides = DATA.heroSlides;
-    var i = 0;
-    var timer = null;
-    var reduced =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var INTERVAL = 5600;
-
-    slides.forEach(function (s, idx) {
-      var slide = document.createElement("div");
-      slide.className = "hero-slide" + (idx === 0 ? " is-active" : "");
-      slide.setAttribute("aria-hidden", idx === 0 ? "false" : "true");
-      slide.innerHTML =
-        '<img src="' +
-        s.src +
-        '" alt="' +
-        (s.alt || "") +
-        '"' +
-        (idx === 0 ? "" : ' loading="lazy"') +
-        ">";
-      root.appendChild(slide);
-
-      if (dots) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "hero-dot" + (idx === 0 ? " is-active" : "");
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-label", "Slide " + (idx + 1) + ": " + (s.label || ""));
-        btn.addEventListener("click", function () {
-          go(idx, true);
-        });
-        dots.appendChild(btn);
-      }
+    var slides = (DATA.heroSlides || []).filter(function (slide) {
+      return slide && slide.src;
     });
+    if (!slides.length) return;
 
-    if (label) label.textContent = slides[0].label || "";
-
-    function go(next, user) {
-      var nodes = root.querySelectorAll(".hero-slide");
-      var dotNodes = dots ? dots.querySelectorAll(".hero-dot") : [];
-      nodes[i].classList.remove("is-active");
-      nodes[i].setAttribute("aria-hidden", "true");
-      if (dotNodes[i]) dotNodes[i].classList.remove("is-active");
-      i = (next + slides.length) % slides.length;
-      nodes[i].classList.add("is-active");
-      nodes[i].setAttribute("aria-hidden", "false");
-      if (dotNodes[i]) dotNodes[i].classList.add("is-active");
-      if (label) label.textContent = slides[i].label || "";
-      if (user) restart();
-    }
-
-    function next() {
-      go(i + 1, false);
-    }
-
-    function restart() {
-      if (reduced || slides.length < 2) return;
-      clearInterval(timer);
-      timer = setInterval(next, INTERVAL);
-    }
-
-    if (!reduced && slides.length > 1) {
-      timer = setInterval(next, INTERVAL);
-      var hero = document.getElementById("hero");
-      if (hero) {
-        hero.addEventListener("mouseenter", function () {
-          clearInterval(timer);
-        });
-        hero.addEventListener("mouseleave", restart);
-      }
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) clearInterval(timer);
-        else restart();
+    function selectSlide(index) {
+      image.src = slides[index].src;
+      image.alt = slides[index].alt || "";
+      controls.querySelectorAll("button").forEach(function (button, i) {
+        button.setAttribute("aria-pressed", String(i === index));
       });
     }
+
+    slides.forEach(function (slide, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", slide.label || slide.alt || "Foto " + (index + 1));
+      button.addEventListener("click", function () {
+        selectSlide(index);
+      });
+      controls.appendChild(button);
+    });
+    selectSlide(0);
+    controls.hidden = slides.length < 2;
   }
 
   function initScrollProgress() {
